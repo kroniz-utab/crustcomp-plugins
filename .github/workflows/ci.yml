@@ -1,0 +1,28 @@
+# Checks the catalog on every pull request, and once a week that the listed archives still install.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_check.py
+      - name: Install the newest crustcomp
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/kroniz-utab/crustcomp/stable/install.sh -o "$RUNNER_TEMP/install.sh"
+          bash "$RUNNER_TEMP/install.sh" --root "$RUNNER_TEMP/unused" --no-init --no-modify-path --bin-dir "$RUNNER_TEMP/bin"
+      - name: Install and start every Plugin
+        run: CRUSTCOMP_BIN="$RUNNER_TEMP/bin/crustcomp" python3 -I scripts/check.py

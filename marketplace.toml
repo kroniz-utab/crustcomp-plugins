@@ -1,0 +1,5 @@
+# The official CrustComP catalog. One [[plugins]] entry per Plugin: see CONTRIBUTING.md.
+
+[marketplace]
+name = "official"
+description = "Official catalog of CrustComP Plugins"
