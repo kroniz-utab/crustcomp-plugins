@@ -3,3 +3,56 @@
 [marketplace]
 name = "official"
 description = "Official catalog of CrustComP Plugins"
+
+[[plugins]]
+name = "seedcrust"
+version = "0.1.0"
+description = "Unified persistent segmented Ringbuffer, shm:// waveform egress, and dual-version SeedLink v3.1/v4.0 TCP/TLS server"
+archive = "https://github.com/kroniz-utab/seedcrust/releases/download/v0.1.0/seedcrust-0.1.0.tar.zst"
+sha256 = "6327159f465aac2530c7643d90e6687b2548c81be827fdb74644b932442384de"
+crustcomp_api = "^0.1.0"
+ipc_proto = "1.0"
+os = "linux"
+arch = "x86_64"
+dependencies = []
+
+[[plugins]]
+name = "crustarc"
+version = "0.1.0"
+description = "SeedLink & shared-memory miniSEED waveform archiver replacing slarchive"
+archive = "https://github.com/kroniz-utab/seedcrust/releases/download/v0.1.0/crustarc-0.1.0.tar.zst"
+sha256 = "8d83cada5a879d75dd97ada5fb29ce49e3d7e5963e003198282ea53a542c9d39"
+crustcomp_api = "^0.1.0"
+ipc_proto = "1.0"
+os = "linux"
+arch = "x86_64"
+dependencies = []
+
+[[plugins]]
+name = "crust-watcher"
+version = "0.1.0"
+description = "Real-time seismic stream latency monitor with JSON API and opt-in Prometheus metrics"
+archive = "https://github.com/kroniz-utab/seedcrust/releases/download/v0.1.0/crust-watcher-0.1.0.tar.zst"
+sha256 = "9486fbf5b5ada79d97dccdca6aad33b3f6cd57284de006e0ca5ba2de9ddcfef9"
+crustcomp_api = "^0.1.0"
+ipc_proto = "1.0"
+os = "linux"
+arch = "x86_64"
+dependencies = []
+
+[[plugins]]
+name = "crust-fdsnws"
+version = "0.1.0"
+description = "FDSN Web Services v1.x (dataselect, station, event, availability) server with HTTP/2 TLS, ObsPy-hardened WADL, and hot-cold SeedLink stitching"
+archive = "https://github.com/kroniz-utab/seedcrust/releases/download/v0.1.0/crust-fdsnws-0.1.0.tar.zst"
+sha256 = "95371ceaa77662a243b98599de219f9797f09959c217e782647a989d92ce36ff"
+crustcomp_api = "^0.1.0"
+ipc_proto = "1.0"
+os = "linux"
+arch = "x86_64"
+dependencies = []
+
+[bundles]
+acquisition = ["seedcrust", "crustarc", "crust-watcher"]
+webservices = ["crust-fdsnws"]
+full = ["seedcrust", "crustarc", "crust-watcher", "crust-fdsnws"]
