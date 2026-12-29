@@ -52,6 +52,18 @@ os = "linux"
 arch = "x86_64"
 dependencies = []
 
+[[plugins]]
+name = "wincrust"
+archive = "https://github.com/kroniz-utab/wincrust/releases/download/v0.1.0/wincrust-0.1.0.tar.zst"
+sha256 = "634bbefff7fa4645cde408805de501e6482f1eeae646014d9b518af60bd64610"
+version = "0.1.0"
+description = "Live WIN telemetry receiver (UDP and MQTT) feeding seedcrust"
+crustcomp_api = "^0.1.0"
+ipc_proto = "1.0"
+os = "linux"
+arch = "x86_64"
+dependencies = ["seedcrust"]
+
 [bundles]
 acquisition = ["seedcrust", "crustarc", "crust-watcher"]
 webservices = ["crust-fdsnws"]
